@@ -1,56 +1,47 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es-AR">
    <head>
       <meta charset="UTF-8">
       <meta http-equiv="X-UA-Compatible" content="IE=edge">
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <title>servicios IT Technology</title>
-      <link rel="stylesheet" href="estilo.css">
-      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-KK94CHFLLe+nY2dmCWGMq91rCGa5gtU4mk92HdvYe+M/SXH301p5ILy+dN9+nJOZ" crossorigin="anonymous">
-      <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700&display=swap" rel="stylesheet">
-      <link rel="stylesheet" href="./layout.css">
-  </head>
+      <title>Inicio · IT Technology</title>
+    <link rel="stylesheet" href="./layout.css">
+    <script defer src="./navegacion.js"></script>
+</head>
 
 <body>
+   <a class="skip" href="#principal">Saltar al contenido</a>
    <header class="site-header">
-      <nav class="site-header__nav" aria-label="Navegación principal">
-         <a class="site-header__brand" href="./index.html" aria-label="IT Technology, inicio">
-            <img src="./multimedia/logo_ittechnology.svg" alt="IT Technology">
-         </a>
-         <div class="site-header__links">
-            <a href="./pages/equipo.html">Equipo</a>
-            <a href="./pages/servicios.html">Servicios</a>
-            <a href="./pages/productos.html">Productos</a>
-            <a href="./pages/pedido.html">Ingresá tu pedido</a>
-         </div>
-      </nav>
+     <nav class="shell nav" aria-label="Navegación principal">
+       <a class="brand" href="./index.html" aria-label="IT Technology, inicio"><img src="./multimedia/logo_ittechnology.svg" alt="IT Technology"></a>
+       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navegacion">Menú <span class="menu-icon" aria-hidden="true"></span></button>
+       <div class="nav-links" id="navegacion"><a href="./index.html" aria-current="page">Inicio</a>
+<a href="./pages/servicios.html">Servicios</a>
+<a href="./pages/productos.html">Productos</a>
+<a href="./pages/equipo.html">Equipo</a>
+<a href="./pages/pedido.html">Ingresá tu pedido <span class="arrow up" aria-hidden="true"></span></a></div>
+     </nav>
    </header>
 
-    <main>
-       <div class="main">
-        <section class="home-hero" aria-label="Presentación de IT Technology">
-          <img class="imagencentro" src="./imgs/hero-tecnologico.svg" alt="Ilustración de circuitos digitales y un núcleo tecnológico luminoso">
-          <div class="home-hero__content">
-           <p id="fraseHome">Soluciones tecnológicas que impulsan tu negocio</p>
+    <main id="principal">
+      <section class="hero">
+        <div class="shell hero-layout">
+          <div class="hero-copy">
+            <p class="eyebrow">Soluciones I+T</p>
+            <h1>Tecnología que<br>impulsa tu <em>negocio.</em></h1>
+            <p class="lead">Infraestructura, hardware y servicios de IT para acompañar el crecimiento de tu empresa.</p>
+            <div class="hero-actions"><a class="button primary" href="./pages/servicios.html">Explorar servicios <span class="arrow up" aria-hidden="true"></span></a><a class="button secondary" href="./pages/productos.html">Ver productos <span class="arrow" aria-hidden="true"></span></a></div>
           </div>
-        </section>
-
-       <div class="centro">
-         <h1>!Technology</h1> 
-         <h2>SOLUCIONES TECNOLÓGICAS</h2> <!--(título 1 de esta página. Si bien cada línea tiene formato diferente, podemos diferenciarlo con css de modo que para el SEO la info quede completa. Les parece?)-->
-         <span><p>!Technology es una compañía que se destaca en ofrecer soluciones 
-            tecnológicas de vanguardia para satisfacer las necesidades de sus clientes en el ámbito de 
-            la informática.
-            Ofrece una amplia gama de productos y servicios de alta calidad para mejorar 
-            la eficiencia y productividad en el entorno empresarial.</p>
-            <p>Créditos: las imáges e íconos de esta web fueron extraídos de Pexels y Freepik.</p></span>
-           <br>
-           <br>
-         <h3>Alianzas + Partners</h3>
+          <figure class="hero-figure">
+            <img src="./imgs/procesador.webp" fetchpriority="high" alt="Ilustración de un procesador suspendido sobre los contactos de una placa electrónica">
+            <i class="corner tl" aria-hidden="true"></i><i class="corner br" aria-hidden="true"></i>
+            <figcaption>Arquitectura de hardware</figcaption>
+          </figure>
         </div>
-      </div>
-         <section class="partners" aria-label="Nuestros partners">
-           <ul>
+      </section>
+      <section class="shell services-home">
+        <div class="section-top"><div><p class="eyebrow">Servicios</p><h2>Soluciones para tu empresa</h2></div><a class="text-link" href="./pages/servicios.html">Todos los servicios <span class="arrow up" aria-hidden="true"></span></a></div>
+        <div class="featured"><a class="feature" href="./pages/servicios.html#nube"><img src="./imgs/servicios/servicio_01.png" alt=""><span>Migración a la nube<b aria-hidden="true"><i class="arrow up"></i></b></span></a><a class="feature" href="./pages/servicios.html#aplicaciones"><img src="./imgs/servicios/servicio_02.png" alt=""><span>Modernización de aplicaciones<b aria-hidden="true"><i class="arrow up"></i></b></span></a><a class="feature" href="./pages/servicios.html#seguridad"><img src="./imgs/servicios/servicio_03.png" alt=""><span>Seguridad informática<b aria-hidden="true"><i class="arrow up"></i></b></span></a></div></section><section class="shell partners"><p class="eyebrow">Alianzas</p><h2>Nuestros partners</h2><ul>
              <li><img src="./multimedia/logo_part01.svg" alt="Partner 1"></li>
              <li><img src="./multimedia/logo_part02.svg" alt="Partner 2"></li>
              <li><img src="./multimedia/logo_part03.svg" alt="Partner 3"></li>
@@ -66,8 +57,7 @@
              <li><img src="./multimedia/logo_part13.svg" alt="Partner 13"></li>
              <li><img src="./multimedia/logo_part14.svg" alt="Partner 14"></li>
            </ul>
-         </section>
-     </main>
+         </section></main>
 
 <footer class="site-footer">
    <div class="site-footer__content">
@@ -118,10 +108,10 @@
          </ul>
       </nav>
    </div>
-</footer>
+<p class="credits">Imágenes e íconos del proyecto original: Pexels y Freepik.</p></footer>
 
 <div class="site-copyright">
    <p>TRABAJO FINAL INTEGRADOR · ARGENTINA PROGRAMA · <span>2023</span> · GONZALEZ - RUSKI - SAPENA - DAMIANI</p>
 </div>
 </body>
-</html>      
+</html>

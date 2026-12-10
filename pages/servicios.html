@@ -1,41 +1,38 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es-AR">
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>servicios IT Technology</title>
-    <link rel="stylesheet" href="estiloservicios.css">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-KK94CHFLLe+nY2dmCWGMq91rCGa5gtU4mk92HdvYe+M/SXH301p5ILy+dN9+nJOZ" crossorigin="anonymous">
-    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700&display=swap" rel="stylesheet">
+    <title>Servicios · IT Technology</title>
     <link rel="stylesheet" href="../layout.css">
+    <script defer src="../navegacion.js"></script>
 </head>
 
 <body>
+   <a class="skip" href="#principal">Saltar al contenido</a>
    <header class="site-header">
-      <nav class="site-header__nav" aria-label="Navegación principal">
-         <a class="site-header__brand" href="../index.html" aria-label="IT Technology, inicio">
-            <img src="../multimedia/logo_ittechnology.svg" alt="IT Technology">
-         </a>
-         <div class="site-header__links">
-            <a href="./equipo.html">Equipo</a>
-            <a href="#" aria-current="page">Servicios</a>
-            <a href="./productos.html">Productos</a>
-            <a href="./pedido.html">Ingresá tu pedido</a>
-         </div>
-      </nav>
+     <nav class="shell nav" aria-label="Navegación principal">
+       <a class="brand" href="../index.html" aria-label="IT Technology, inicio"><img src="../multimedia/logo_ittechnology.svg" alt="IT Technology"></a>
+       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navegacion">Menú <span class="menu-icon" aria-hidden="true"></span></button>
+       <div class="nav-links" id="navegacion"><a href="../index.html">Inicio</a>
+<a href="./servicios.html" aria-current="page">Servicios</a>
+<a href="./productos.html">Productos</a>
+<a href="./equipo.html">Equipo</a>
+<a href="./pedido.html">Ingresá tu pedido <span class="arrow up" aria-hidden="true"></span></a></div>
+     </nav>
    </header>
 
-    <main class="services-page">
+    <main id="principal" class="services-page">
       <div class="centro">
          <div class="services-intro">
-            <h1 class="servh1">Servicios</h1>
-            <h2>SOLUCIONES I+T</h2>
+            <p class="eyebrow">SOLUCIONES I+T</p>
+         <h1>Servicios</h1>
             <p>Conocé las soluciones tecnológicas que ofrecemos para acompañar el crecimiento de tu organización.</p>
          </div>
 
          <section class="servicios" aria-label="Servicios tecnológicos">
-            <article class="item">
+            <article class="item" id="nube">
                <img src="../imgs/servicios/servicio_01.png" alt="Desarrollo y trabajo en la nube" loading="lazy">
                <div class="content">
                   <h3 class="subtitulo">Migración a la nube</h3>
@@ -43,7 +40,7 @@
                </div>
             </article>
 
-            <article class="item">
+            <article class="item" id="aplicaciones">
                <img src="../imgs/servicios/servicio_02.png" alt="Código de una aplicación" loading="lazy">
                <div class="content">
                   <h3 class="subtitulo">Modernización de aplicaciones</h3>
@@ -51,7 +48,7 @@
                </div>
             </article>
 
-            <article class="item">
+            <article class="item" id="seguridad">
                <img src="../imgs/servicios/servicio_03.png" alt="Seguridad informática" loading="lazy">
                <div class="content">
                   <h3 class="subtitulo">Servicios de seguridad</h3>
