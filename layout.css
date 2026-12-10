@@ -414,8 +414,14 @@ main:has(> .centro), body:has(.contact-page) {
     12%, 78% { opacity: 1; }
     100% { stroke-dashoffset: 5; opacity: 0; }
   }
-  .pulse { stroke-dasharray: 5 95; animation: circuit-pulse 2s ease-in-out .15s 2; }
-  .spark { stroke-dasharray: 15 85; animation: circuit-pulse .55s ease-out 2.1s; }
+  @keyframes pin-spark {
+    0%, 75% { stroke-dashoffset: 105; opacity: 0; }
+    81%, 92% { opacity: 1; }
+    100% { stroke-dashoffset: 5; opacity: 0; }
+  }
+  .chip-current { --pulse-period: 2s; }
+  .pulse { stroke-dasharray: 5 95; animation: circuit-pulse var(--pulse-period) ease-in-out infinite; }
+  .spark { stroke-dasharray: 15 85; animation: pin-spark var(--pulse-period) ease-out infinite; }
   .producto, .feature b { transition: box-shadow .2s, border-color .2s, background .2s; }
   .text-link .arrow { transition: translate .2s; }
   @media (hover: hover) {
