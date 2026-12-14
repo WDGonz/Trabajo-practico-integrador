@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400" fill="none">
+  <defs>
+    <radialGradient id="bg-francisco" cx="50%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#1b7485"/>
+      <stop offset="65%" stop-color="#0e4254"/>
+      <stop offset="100%" stop-color="#072533"/>
+    </radialGradient>
+    <linearGradient id="ring-francisco" x1="400" y1="0" x2="0" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#77F5F5"/>
+      <stop offset="50%" stop-color="#0396a7"/>
+      <stop offset="100%" stop-color="#4DF3FF"/>
+    </linearGradient>
+    <clipPath id="circle-francisco">
+      <circle cx="200" cy="200" r="186"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .avatar-float {
+      animation: float-bob 4.5s ease-in-out infinite;
+      animation-delay: -1.1s;
+    }
+    .eye-blink {
+      transform-origin: center 190px;
+      animation: blink 5.8s ease-in-out infinite;
+      animation-delay: -1.8s;
+    }
+    .ring-spin {
+      transform-origin: 200px 200px;
+      animation: spin-ccw 30s linear infinite;
+    }
+    .lens-glint {
+      animation: glint 4.6s ease-in-out infinite;
+    }
+    @keyframes float-bob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes blink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      95% { transform: scaleY(0.08); }
+    }
+    @keyframes spin-ccw {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    @keyframes glint {
+      0%, 75%, 100% { opacity: 0.15; }
+      85% { opacity: 0.55; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .avatar-float, .eye-blink, .ring-spin, .lens-glint { animation: none; }
+    }
+  </style>
+
+  <circle cx="200" cy="200" r="194" fill="url(#bg-francisco)"/>
+  <circle class="ring-spin" cx="200" cy="200" r="188" stroke="url(#ring-francisco)" stroke-width="4" stroke-dasharray="24 12" stroke-linecap="round"/>
+
+  <g clip-path="url(#circle-francisco)">
+    <circle cx="84" cy="144" r="3.5" fill="#77F5F5" fill-opacity=".75"/>
+    <circle cx="318" cy="110" r="4" fill="#77F5F5" fill-opacity=".75"/>
+
+    <g class="avatar-float">
+      <!-- Remera y chaqueta casual -->
+      <path d="M76 402c10-58 48-96 124-96s114 38 124 96H76z" fill="#176175"/>
+      <path d="M164 306c12 24 60 24 72 0l-12 96h-48l-12-96z" fill="#1e2b36"/>
+      <path d="M158 308l26 94m58-94l-26 94" stroke="#0c3c4c" stroke-width="4"/>
+
+      <!-- Cuello -->
+      <path d="M174 256h52v46c0 14-52 14-52 0v-46z" fill="#eab895"/>
+      <path d="M174 266c14 14 38 14 52 0v-10h-52v10z" fill="#d19a74" fill-opacity=".55"/>
+
+      <!-- Orejas -->
+      <ellipse cx="132" cy="196" rx="13" ry="20" fill="#eab895"/>
+      <ellipse cx="268" cy="196" rx="13" ry="20" fill="#eab895"/>
+
+      <!-- Cabeza -->
+      <path d="M136 168c0-46 28-74 64-74s64 28 64 74v32c0 40-28 68-64 68s-64-28-64-68v-32z" fill="#f7cab0"/>
+
+      <!-- Cabello castaño con volumen -->
+      <path d="M130 176c-6-52 24-92 72-92 48 0 74 38 68 90-8-24-22-38-42-42-22 10-46 10-70-2-14 8-22 22-28 46z" fill="#4f3326"/>
+      <path d="M154 96c22-14 56-14 78 2-18-2-42 2-60 8-10 3-14-4-18-10z" fill="#6b4736"/>
+
+      <!-- Cejas -->
+      <path d="M158 164c10-5 22-5 30 0" stroke="#4f3326" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M212 164c8-5 20-5 30 0" stroke="#4f3326" stroke-width="4.5" stroke-linecap="round"/>
+
+      <!-- Ojos -->
+      <g class="eye-blink">
+        <ellipse cx="173" cy="190" rx="9.5" ry="10.5" fill="#ffffff"/>
+        <circle cx="174" cy="190" r="5.8" fill="#2c3e4c"/>
+        <circle cx="176" cy="187" r="2.2" fill="#ffffff"/>
+
+        <ellipse cx="227" cy="190" rx="9.5" ry="10.5" fill="#ffffff"/>
+        <circle cx="226" cy="190" r="5.8" fill="#2c3e4c"/>
+        <circle cx="228" cy="187" r="2.2" fill="#ffffff"/>
+      </g>
+
+      <!-- Anteojos modernos -->
+      <g stroke="#1b2631" stroke-width="4" stroke-linejoin="round">
+        <rect x="148" y="174" width="48" height="34" rx="10" fill="#77F5F5" fill-opacity=".12"/>
+        <rect x="204" y="174" width="48" height="34" rx="10" fill="#77F5F5" fill-opacity=".12"/>
+        <path d="M196 188h8M136 186l12 2M252 188l12-2"/>
+      </g>
+      <!-- Brillo en lentes -->
+      <path class="lens-glint" d="M156 179l14 24m42-24l14 24" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+
+      <!-- Nariz -->
+      <path d="M199 196l-4 18c3 3 8 3 11 0" stroke="#d49975" stroke-width="3.5" stroke-linecap="round"/>
+
+      <!-- Sonrisa -->
+      <path d="M180 234c12 10 28 10 40 0" stroke="#854437" stroke-width="4" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>

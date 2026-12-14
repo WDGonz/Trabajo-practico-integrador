@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400" fill="none">
+  <defs>
+    <radialGradient id="bg-daniel" cx="50%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#19667d"/>
+      <stop offset="65%" stop-color="#0d3b4f"/>
+      <stop offset="100%" stop-color="#082433"/>
+    </radialGradient>
+    <linearGradient id="ring-daniel" x1="0" y1="0" x2="400" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4DF3FF"/>
+      <stop offset="55%" stop-color="#0396a7"/>
+      <stop offset="100%" stop-color="#d29359"/>
+    </linearGradient>
+    <linearGradient id="shirt-daniel" x1="120" y1="290" x2="280" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0d4f6b"/>
+      <stop offset="100%" stop-color="#072b3d"/>
+    </linearGradient>
+    <clipPath id="circle-daniel">
+      <circle cx="200" cy="200" r="186"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .avatar-float {
+      animation: float-bob 4.2s ease-in-out infinite;
+    }
+    .eye-blink {
+      transform-origin: center 190px;
+      animation: blink 5.2s ease-in-out infinite;
+    }
+    .ring-spin {
+      transform-origin: 200px 200px;
+      animation: spin 26s linear infinite;
+    }
+    .pulse-dot {
+      animation: dot-pulse 2.4s ease-in-out infinite alternate;
+    }
+    @keyframes float-bob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes blink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      95% { transform: scaleY(0.08); }
+    }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes dot-pulse {
+      from { opacity: 0.45; }
+      to { opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .avatar-float, .eye-blink, .ring-spin, .pulse-dot { animation: none; }
+    }
+  </style>
+
+  <!-- Fondo circular -->
+  <circle cx="200" cy="200" r="194" fill="url(#bg-daniel)"/>
+  <circle class="ring-spin" cx="200" cy="200" r="188" stroke="url(#ring-daniel)" stroke-width="4" stroke-dasharray="18 10 6 10" stroke-linecap="round"/>
+
+  <g clip-path="url(#circle-daniel)">
+    <!-- Destellos tech de fondo -->
+    <circle class="pulse-dot" cx="74" cy="112" r="4" fill="#69EDF2"/>
+    <circle class="pulse-dot" cx="328" cy="134" r="3" fill="#d29359"/>
+    <path d="M52 260h38l16-16" stroke="#4DF3FF" stroke-opacity=".28" stroke-width="2" stroke-linecap="round"/>
+    <path d="M348 250h-34l-14-14" stroke="#4DF3FF" stroke-opacity=".28" stroke-width="2" stroke-linecap="round"/>
+
+    <g class="avatar-float">
+      <!-- Hombros y camisa -->
+      <path d="M78 402c8-58 46-96 122-96s114 38 122 96H78z" fill="url(#shirt-daniel)"/>
+      <!-- Cuello de camisa -->
+      <path d="M164 294l36 32 36-32 14 26-50 22-50-22 14-26z" fill="#136585"/>
+      <path d="M200 326v76" stroke="#082433" stroke-opacity=".35" stroke-width="3"/>
+      <!-- Pin tech -->
+      <circle cx="246" cy="346" r="6" fill="#4DF3FF"/>
+      <circle cx="246" cy="346" r="2.5" fill="#082433"/>
+
+      <!-- Cuello -->
+      <path d="M174 256h52v46c0 14-52 14-52 0v-46z" fill="#e5b089"/>
+      <path d="M174 266c14 14 38 14 52 0v-10h-52v10z" fill="#cc936b" fill-opacity=".55"/>
+
+      <!-- Orejas -->
+      <ellipse cx="132" cy="196" rx="13" ry="20" fill="#e5b089"/>
+      <ellipse cx="132" cy="196" rx="6" ry="11" fill="#d1976e"/>
+      <ellipse cx="268" cy="196" rx="13" ry="20" fill="#e5b089"/>
+      <ellipse cx="268" cy="196" rx="6" ry="11" fill="#d1976e"/>
+
+      <!-- Cabeza estilo animación -->
+      <path d="M136 168c0-46 28-74 64-74s64 28 64 74v32c0 40-28 68-64 68s-64-28-64-68v-32z" fill="#f3c39e"/>
+      <!-- Sombra sutil mandíbula -->
+      <path d="M142 214c8 30 30 48 58 48s50-18 58-48c-10 34-30 54-58 54s-48-20-58-54z" fill="#d99f77" fill-opacity=".45"/>
+
+      <!-- Barba corta / sombra facial -->
+      <path d="M140 202c2 38 26 64 60 64s58-26 60-64c-6 18-18 28-32 32-8-6-18-8-28-8s-20 2-28 8c-14-4-26-14-32-32z" fill="#232c38" fill-opacity=".22"/>
+
+      <!-- Cabello -->
+      <path d="M132 174c-4-48 22-88 70-88 46 0 70 36 66 86-6-22-18-36-34-40-16 8-40 12-66 4-16 6-28 18-36 38z" fill="#1b222c"/>
+      <path d="M164 102c18-10 48-10 68 4-16-2-36 2-52 8-8 3-14-6-16-12z" fill="#2e394a"/>
+
+      <!-- Cejas -->
+      <path d="M158 168c10-6 22-6 30-1" stroke="#1b222c" stroke-width="5" stroke-linecap="round"/>
+      <path d="M212 167c8-5 20-5 30 1" stroke="#1b222c" stroke-width="5" stroke-linecap="round"/>
+
+      <!-- Ojos con parpadeo -->
+      <g class="eye-blink">
+        <ellipse cx="174" cy="190" rx="10" ry="11" fill="#ffffff"/>
+        <circle cx="175" cy="190" r="6" fill="#1d2d3a"/>
+        <circle cx="177" cy="187" r="2.2" fill="#ffffff"/>
+
+        <ellipse cx="226" cy="190" rx="10" ry="11" fill="#ffffff"/>
+        <circle cx="225" cy="190" r="6" fill="#1d2d3a"/>
+        <circle cx="227" cy="187" r="2.2" fill="#ffffff"/>
+      </g>
+
+      <!-- Nariz -->
+      <path d="M199 194l-4 20c3 3 8 3 11 0" stroke="#cf936c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <!-- Sonrisa -->
+      <path d="M180 232c12 10 28 10 40 0" stroke="#7a3e32" stroke-width="4" stroke-linecap="round"/>
+      <path d="M185 233c10 6 20 6 30 0" fill="#ffffff"/>
+    </g>
+  </g>
+</svg>
