@@ -65,6 +65,14 @@ requisitos:
 - Se actualizaron visualmente las páginas de equipo, servicios y pedido, incluido el formulario de contacto, con diseños adaptables.
 - Se ordenaron estilos y recursos locales para mantener una presentación más consistente entre las páginas.
 
+### Profundidad y elementos 3D (diciembre de 2026)
+
+- La placa del procesador de la portada se inclina en 3D siguiendo el puntero, con un reflejo de luz e insignias flotantes por delante.
+- Nueva sección «Una plataforma, cuatro capas»: una pila isométrica en CSS 3D que se abre al entrar en pantalla y resalta la capa de cada servicio.
+- Las tarjetas de servicios, productos y equipo se inclinan con el cursor y elevan su imagen; los bloques aparecen al desplazarse.
+- Las páginas interiores muestran una rejilla en perspectiva detrás del título y el encabezado queda fijo con desenfoque de fondo.
+- Todos los efectos respetan la preferencia de movimiento reducido y funcionan en modo claro y oscuro.
+
 ### Tecnologias aplicadas
 
 [![My Skills](https://skillicons.dev/icons?i=figma,vscode,html,css,bootstrap,js,git,github)](https://skillicons.dev)
