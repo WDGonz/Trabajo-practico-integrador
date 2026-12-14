@@ -49,7 +49,23 @@
         aplicarTema()
         boton.addEventListener('click', () => {
             preferencia = raiz.dataset.tema === 'dark' ? 'light' : 'dark'
-            aplicarTema()
+
+            const movimientoReducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+            if (document.startViewTransition && !movimientoReducido) {
+                const limites = boton.getBoundingClientRect()
+                raiz.style.setProperty('--theme-origin-x', `${limites.left + limites.width / 2}px`)
+                raiz.style.setProperty('--theme-origin-y', `${limites.top + limites.height / 2}px`)
+
+                const transicion = document.startViewTransition(aplicarTema)
+                const limpiarOrigen = () => {
+                    raiz.style.removeProperty('--theme-origin-x')
+                    raiz.style.removeProperty('--theme-origin-y')
+                }
+                transicion.finished.then(limpiarOrigen, limpiarOrigen)
+            } else {
+                aplicarTema()
+            }
+
             try {
                 localStorage.setItem(clave, preferencia)
             } catch {

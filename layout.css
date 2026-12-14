@@ -465,6 +465,12 @@ main:has(> .centro), body:has(.contact-page) {
 .theme-toggle:hover { border-color: var(--orange); }
 .theme-toggle[aria-pressed="true"] { background: #3c2c20; color: #ffbd80; }
 .theme-toggle[aria-pressed="true"] svg { fill: currentColor; }
+@media (prefers-reduced-motion: no-preference) {
+  .theme-toggle, .theme-toggle svg {
+    transition: background-color .3s ease, color .3s ease, border-color .3s ease, transform .45s cubic-bezier(.2,.8,.2,1);
+  }
+  .theme-toggle[aria-pressed="true"] svg { transform: rotate(180deg); }
+}
 @media (max-width: 760px) {
   .theme-toggle { margin-inline-end: 10px; }
 }
@@ -510,6 +516,20 @@ main:has(> .centro), body:has(.contact-page) {
 [data-tema="dark"] .feature:is(:hover, :focus-visible) b { background: var(--orange); color: var(--paper); }
 [data-tema="dark"] .partners li { background: var(--surface); }
 [data-tema="dark"] .partners img { filter: grayscale(1) invert(1); }
+
+@supports (view-transition-name: root) {
+  @media (prefers-reduced-motion: no-preference) {
+    ::view-transition-old(root) { animation: none; }
+    ::view-transition-new(root) {
+      animation: revelar-tema .65s cubic-bezier(.2,.8,.2,1) both;
+    }
+
+    @keyframes revelar-tema {
+      from { clip-path: circle(0 at var(--theme-origin-x) var(--theme-origin-y)); }
+      to { clip-path: circle(150vmax at var(--theme-origin-x) var(--theme-origin-y)); }
+    }
+  }
+}
 
 /* Profundidad: encabezado fijo, aparición al desplazarse e inclinación 3D. */
 html { scroll-padding-top: 96px; }
