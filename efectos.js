@@ -117,6 +117,14 @@
         seguirPuntero(tarjeta, tarjeta, 9)
     })
 
+    // Permite que scripts que insertan tarjetas dinámicamente activen el efecto de inclinación.
+    window.iniciarInclinacion = function (elementos) {
+        elementos.forEach(tarjeta => {
+            tarjeta.classList.add('inclinable')
+            seguirPuntero(tarjeta, tarjeta, 9)
+        })
+    }
+
     // Los logos de partners se inclinan en 3D y su luz sigue al cursor.
     alianzas.forEach(alianza => seguirPuntero(alianza, alianza, 10))
 

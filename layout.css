@@ -382,7 +382,26 @@ main:has(> .centro), body:has(.contact-page) {
   border-radius: 14px;
   box-shadow: 0 5px 22px #39230d09;
 }
-.servicios .item > img { height: auto; aspect-ratio: 1.95; }
+.servicios .item > img {
+  height: auto;
+  aspect-ratio: 1.95;
+  transform-origin: center;
+}
+@media (hover: hover) {
+  .servicios .item:hover > img {
+    filter: saturate(1.16) contrast(1.04);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .servicios .item > img {
+    transition: transform .55s cubic-bezier(.2, .8, .2, 1), filter .35s ease;
+  }
+  @media (hover: hover) {
+    .servicios .item:hover > img {
+      transform: translateY(-2px) scale(1.045);
+    }
+  }
+}
 .producto-imagen {
   display: grid;
   place-items: center;

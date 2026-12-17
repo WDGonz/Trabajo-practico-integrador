@@ -116,6 +116,14 @@ function htmlcards(arrayProductos) {
     })
 
     contenedorproductos.append(fragment)
+
+    // Activa el efecto de inclinación 3D (igual al de la sección partners) sobre las tarjetas recién insertadas.
+    // efectos.js carga antes que este script pero con defer, por lo que esperamos al próximo ciclo de eventos.
+    requestAnimationFrame(() => {
+        if (typeof window.iniciarInclinacion === 'function') {
+            window.iniciarInclinacion(contenedorproductos.querySelectorAll('.producto'))
+        }
+    })
 }
 
 function addToCart(boton, producto) {
