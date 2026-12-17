@@ -40,6 +40,8 @@
 
     if (!conMovimiento.matches) return
 
+    const alianzas = document.querySelectorAll('.partners li')
+
     // Los bloques aparecen al desplazarse; sin JavaScript quedan visibles.
     if ('IntersectionObserver' in window) {
         const bloques = document.querySelectorAll('.section-top, .feature, .capas-copy, .capas-escena, .partners li, .producto, .servicios .item, .miembro, .pedido-card')
@@ -61,6 +63,18 @@
             observador.observe(bloque)
         })
     }
+
+    // Cada alianza responde al toque con un pequeño pulso, también en pantallas táctiles.
+    alianzas.forEach(alianza => {
+        alianza.addEventListener('pointerdown', () => {
+            alianza.classList.remove('pulsando')
+            void alianza.offsetWidth
+            alianza.classList.add('pulsando')
+        })
+        alianza.addEventListener('animationend', evento => {
+            if (evento.animationName === 'partner-toque') alianza.classList.remove('pulsando')
+        })
+    })
 
     if (!punteroFino.matches) return
 
@@ -102,6 +116,9 @@
         tarjeta.classList.add('inclinable')
         seguirPuntero(tarjeta, tarjeta, 9)
     })
+
+    // Los logos de partners se inclinan en 3D y su luz sigue al cursor.
+    alianzas.forEach(alianza => seguirPuntero(alianza, alianza, 10))
 
     // En la portada, todo el héroe orienta la placa y desplaza la luz del fondo.
     const heroe = document.querySelector('.hero')

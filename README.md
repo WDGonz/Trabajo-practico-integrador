@@ -69,6 +69,7 @@ requisitos:
 
 - La placa del procesador de la portada se inclina en 3D siguiendo el puntero, con un reflejo de luz e insignias flotantes por delante.
 - Nueva sección «Una plataforma, cuatro capas»: una pila isométrica en CSS 3D que se abre al entrar en pantalla. Un recorrido luminoso activa Hardware, Nube, Aplicaciones y Seguridad en orden, sincronizado con la lista, y puede pausarse con el botón «Pausar recorrido». [Ver vista previa animada](design/recorrido-plataforma.gif).
+- Los iconos de partners forman una red de nodos: un pulso con destello recorre las fichas en secuencia, cada logo se inclina en 3D y se tiñe de cobre al pasar el puntero, y un toque devuelve un pequeño impulso. [Ver vista previa animada](design/partners-en-movimiento.gif).
 - Las tarjetas de servicios, productos y equipo se inclinan con el cursor y elevan su imagen; los bloques aparecen al desplazarse.
 - Las páginas interiores muestran una rejilla en perspectiva detrás del título y el encabezado queda fijo con desenfoque de fondo.
 - Todos los efectos respetan la preferencia de movimiento reducido y funcionan en modo claro y oscuro.
