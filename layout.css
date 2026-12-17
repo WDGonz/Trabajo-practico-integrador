@@ -1020,7 +1020,7 @@ main.contact-page::before { width: 60%; }
 }
 @media (max-width: 760px) {
   .capas { grid-template-columns: 1fr; gap: 8px; }
-  .capas-escena { min-height: 390px; padding-bottom: 46px; }
+  .capas-escena { min-height: 370px; padding-bottom: 46px; }
   .capas-pila { --desplazamiento: 0%; }
   .insignia { padding: 7px 11px; font-size: .6rem; }
   main:has(> .centro)::before, main.contact-page::before { width: 100%; height: 300px; opacity: .8; }
