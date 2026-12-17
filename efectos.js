@@ -26,6 +26,16 @@
         } else {
             capas.classList.add('abierta')
         }
+
+        const botonRecorrido = capas.querySelector('.capas-recorrido')
+        if (botonRecorrido) {
+            const textoRecorrido = botonRecorrido.querySelector('.capas-recorrido__texto')
+            botonRecorrido.addEventListener('click', () => {
+                const pausado = capas.classList.toggle('pausada')
+                textoRecorrido.textContent = pausado ? 'Reanudar recorrido' : 'Pausar recorrido'
+                botonRecorrido.title = pausado ? 'Reanudar el recorrido animado' : 'Pausar el recorrido animado'
+            })
+        }
     }
 
     if (!conMovimiento.matches) return

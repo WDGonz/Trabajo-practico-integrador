@@ -1,0 +1,76 @@
+0 verbose cli C:\Program Files\nodejs\node.exe C:\Program Files\nodejs\node_modules\npm\bin\npm-cli.js
+1 info using npm@10.1.0
+2 info using node@v20.9.0
+3 timing npm:load:whichnode Completed in 3ms
+4 timing config:load:defaults Completed in 5ms
+5 timing config:load:file:C:\Users\danie\AppData\Roaming\nvm\v20.9.0\node_modules\npm\npmrc Completed in 6ms
+6 timing config:load:builtin Completed in 7ms
+7 timing config:load:cli Completed in 3ms
+8 timing config:load:env Completed in 1ms
+9 timing config:load:file:C:\Users\danie\OneDrive\Documentos\GitHub\Trabajo-practico-integrador\.tmp-anim\.npmrc Completed in 0ms
+10 timing config:load:project Completed in 1ms
+11 timing config:load:file:C:\Users\danie\.npmrc Completed in 0ms
+12 timing config:load:user Completed in 1ms
+13 timing config:load:file:C:\Users\danie\OneDrive\Documentos\GitHub\Trabajo-practico-integrador\.tmp-anim\etc\npmrc Completed in 0ms
+14 timing config:load:global Completed in 0ms
+15 timing config:load:setEnvs Completed in 4ms
+16 timing config:load Completed in 24ms
+17 timing npm:load:configload Completed in 25ms
+18 timing config:load:flatten Completed in 3ms
+19 timing npm:load:mkdirpcache Completed in 1ms
+20 timing npm:load:mkdirplogs Completed in 1ms
+21 verbose title npm install playwright-core@1.49.1
+22 verbose argv "install" "playwright-core@1.49.1" "--no-save" "--no-package-lock" "--ignore-scripts" "--prefix" ".tmp-anim" "--cache" "C:\\Users\\danie\\OneDrive\\Documentos\\GitHub\\Trabajo-practico-integrador\\.tmp-anim\\npm-cache"
+23 timing npm:load:setTitle Completed in 2ms
+24 timing npm:load:display Completed in 1ms
+25 verbose logfile logs-max:10 dir:C:\Users\danie\OneDrive\Documentos\GitHub\Trabajo-practico-integrador\.tmp-anim\npm-cache\_logs\2026-12-16T23_16_39_158Z-
+26 verbose logfile C:\Users\danie\OneDrive\Documentos\GitHub\Trabajo-practico-integrador\.tmp-anim\npm-cache\_logs\2026-12-16T23_16_39_158Z-debug-0.log
+27 timing npm:load:logFile Completed in 96ms
+28 timing npm:load:timers Completed in 0ms
+29 timing npm:load:configScope Completed in 0ms
+30 timing npm:load Completed in 161ms
+31 timing config:load:flatten Completed in 0ms
+32 timing arborist:ctor Completed in 1ms
+33 timing arborist:ctor Completed in 0ms
+34 silly logfile done cleaning log files
+35 timing idealTree:init Completed in 116ms
+36 timing idealTree:userRequests Completed in 3ms
+37 silly idealTree buildDeps
+38 silly fetch manifest playwright-core@1.49.1
+39 http fetch GET 200 https://registry.npmjs.org/npm 1502ms (cache miss)
+40 http fetch GET 200 https://registry.npmjs.org/playwright-core 3396ms (cache miss)
+41 silly placeDep ROOT playwright-core@1.49.1 OK for:  want: 1.49.1
+42 timing idealTree:#root Completed in 3649ms
+43 timing idealTree:node_modules/playwright-core Completed in 0ms
+44 timing idealTree:buildDeps Completed in 3655ms
+45 timing idealTree:fixDepFlags Completed in 1ms
+46 timing idealTree Completed in 3779ms
+47 timing reify:loadTrees Completed in 3781ms
+48 timing reify:diffTrees Completed in 2ms
+49 silly reify moves {}
+50 timing reify:retireShallow Completed in 3ms
+51 timing reify:createSparse Completed in 6ms
+52 timing reify:loadBundles Completed in 0ms
+53 silly tarball no local data for playwright-core@https://registry.npmjs.org/playwright-core/-/playwright-core-1.49.1.tgz. Extracting by manifest.
+54 http fetch GET 200 https://registry.npmjs.org/playwright-core/-/playwright-core-1.49.1.tgz 10150ms (cache miss)
+55 timing reifyNode:node_modules/playwright-core Completed in 10169ms
+56 timing reify:unpack Completed in 10170ms
+57 timing reify:unretire Completed in 0ms
+58 timing build:queue Completed in 1ms
+59 timing build:link:node_modules/playwright-core Completed in 167ms
+60 timing build:link Completed in 168ms
+61 timing build:deps Completed in 169ms
+62 timing build Completed in 169ms
+63 timing reify:build Completed in 170ms
+64 timing reify:trash Completed in 0ms
+65 timing reify Completed in 14375ms
+66 silly ADD node_modules/playwright-core
+67 timing command:install Completed in 14384ms
+68 notice
+68 notice New major version of npm available! 10.1.0 -> 12.2.3
+68 notice Changelog: <https://github.com/npm/cli/releases/tag/v12.2.3>
+68 notice Run `npm install -g npm@12.2.3` to update!
+68 notice
+69 verbose exit 0
+70 timing npm Completed in 15380ms
+71 info ok

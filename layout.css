@@ -648,6 +648,9 @@ html { scroll-padding-top: 96px; }
 
 /* Cuatro capas de servicio apiladas en perspectiva isométrica. */
 .capas {
+  --etapa: 4s;
+  --inicio: 1.2s;
+  --recorrido-estado: paused;
   display: grid;
   grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
   gap: clamp(28px, 5vw, 80px);
@@ -659,6 +662,9 @@ html { scroll-padding-top: 96px; }
 .capas-lead { max-width: 470px; margin: 18px 0 28px; color: var(--muted); font-size: 1.08rem; }
 .capas-lista { list-style: none; padding: 0; border-top: 1px solid var(--line); }
 .capas-lista a {
+  --i: 0;
+  position: relative;
+  isolation: isolate;
   display: grid;
   grid-template-columns: auto 1fr auto;
   gap: 18px;
@@ -667,6 +673,20 @@ html { scroll-padding-top: 96px; }
   padding: 15px 8px;
   border-bottom: 1px solid var(--line);
   transition: background-color .25s, padding .3s;
+}
+.capas-lista a[data-capa="2"] { --i: 1; }
+.capas-lista a[data-capa="3"] { --i: 2; }
+.capas-lista a[data-capa="4"] { --i: 3; }
+.capas-lista a::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 2px 0;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #ffab5c42, #ffab5c14 56%, transparent 88%);
+  box-shadow: inset 3px 0 var(--copper);
+  opacity: 0;
+  pointer-events: none;
 }
 .capas-num { font: 600 .74rem/1 var(--mono); letter-spacing: .1em; color: var(--copper); }
 .capas-texto { display: grid; gap: 2px; color: var(--muted); font-size: .94rem; }
@@ -692,14 +712,55 @@ html { scroll-padding-top: 96px; }
   border-radius: 50%;
   background: radial-gradient(closest-side, #ffab5c33, transparent);
 }
+.capas-recorrido {
+  position: absolute;
+  z-index: 2;
+  bottom: 4px;
+  left: 50%;
+  display: none;
+  align-items: center;
+  gap: 9px;
+  min-height: 40px;
+  padding: 8px 15px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: 600 .64rem/1 var(--mono);
+  letter-spacing: .11em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  transition: color .2s, border-color .2s, background-color .2s;
+}
+.capas-recorrido:hover {
+  border-color: var(--copper);
+  background: #ffab5c14;
+  color: var(--ink);
+}
+.capas-recorrido__icono {
+  flex: none;
+  width: 8px;
+  height: 10px;
+  border-inline: 3px solid currentColor;
+}
+.capas.pausada .capas-recorrido__icono {
+  width: 0;
+  height: 0;
+  margin-inline-end: 2px;
+  border: 5px solid transparent;
+  border-right: 0;
+  border-left: 8px solid currentColor;
+}
 @property --giro { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
 .capas-pila {
   --sep: 12px;
+  --desplazamiento: 14%;
   position: relative;
   width: min(320px, 62%);
   aspect-ratio: 1;
   transform-style: preserve-3d;
-  transform: translateY(14%) rotateX(calc(57deg + var(--rx))) rotateZ(calc(-42deg + var(--ry) + var(--giro)));
+  transform: translateY(var(--desplazamiento)) rotateX(calc(57deg + var(--rx))) rotateZ(calc(-42deg + var(--ry) + var(--giro)));
   transition: transform .9s cubic-bezier(.2,.8,.2,1);
 }
 .capas-escena.inclinado .capas-pila { transition-duration: .35s; }
@@ -772,6 +833,56 @@ html { scroll-padding-top: 96px; }
   box-shadow: 0 0 40px #ff9d4a33;
 }
 .capa--4::before, .capa--4::after { background: #ffb46a1f; }
+.capa-brillo,
+.capa-nodo {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.capa-brillo {
+  inset: -1px;
+  overflow: hidden;
+  border: 1px solid #ffd7aa;
+  border-radius: inherit;
+  box-shadow: 0 0 30px #ff9d4a80, inset 0 0 28px #ff9d4a40, inset 0 0 0 1px #ffd7aa85;
+  transform: translateZ(2px);
+}
+.capa-brillo::before {
+  content: '';
+  position: absolute;
+  top: -15%;
+  bottom: -15%;
+  left: -6%;
+  width: 30%;
+  background: linear-gradient(90deg, transparent, #ffc98755 30%, #ffe4b5a8 50%, #ffc98755 70%, transparent);
+  filter: blur(3px);
+  opacity: 0;
+  transform: translateX(-220%) skewX(-18deg);
+}
+.capa-nodo {
+  top: 91%;
+  left: 82%;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) translateZ(7px);
+}
+.capa-nodo::before,
+.capa-nodo::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+}
+.capa-nodo::before {
+  inset: 2px;
+  background: radial-gradient(circle at 38% 35%, #fffdf6 0 16%, #ffe0b3 30%, #ff9f4f 53%, #a3420d 78%, #3f1804 100%);
+  box-shadow: 0 0 0 2px #57260b9c, 0 0 10px 2px #ffcf95, 0 0 24px 7px #ff9b4a99;
+}
+.capa-nodo::after {
+  inset: -2px;
+  border: 1.5px solid #ffd3a2;
+  opacity: 0;
+}
 .capas:has(.capas-lista a:is(:hover, :focus-visible)) .capa { filter: saturate(.55) brightness(.7); transition-delay: 0s; }
 .capas:has([data-capa="1"]:is(:hover, :focus-visible)) .capa.capa--1,
 .capas:has([data-capa="2"]:is(:hover, :focus-visible)) .capa.capa--2,
@@ -836,13 +947,81 @@ main.contact-page::before { width: 60%; }
   @keyframes avanzar { to { background-position: 0 46px, 0 46px; } }
   main:has(> .centro)::before, main.contact-page::before { animation: avanzar 5s linear infinite; }
 }
+@media (prefers-reduced-motion: no-preference) {
+  .capas.abierta:not(.pausada) { --recorrido-estado: running; }
+  .capas.abierta .capas-recorrido { display: inline-flex; }
+
+  .capa-brillo {
+    animation: capa-turno 16s linear calc(var(--inicio) + var(--i) * var(--etapa)) infinite both;
+    animation-play-state: var(--recorrido-estado);
+  }
+  .capa-brillo::before {
+    animation: capa-barrido 16s linear calc(var(--inicio) + var(--i) * var(--etapa)) infinite both;
+    animation-play-state: var(--recorrido-estado);
+  }
+  .capa-nodo {
+    animation: capa-turno 16s linear calc(var(--inicio) + var(--i) * var(--etapa)) infinite both;
+    animation-play-state: var(--recorrido-estado);
+  }
+  .capa-nodo::before { animation: capa-latido 1.15s ease-in-out infinite alternate; }
+  .capa-nodo::after { animation: capa-onda 1.5s ease-out infinite; }
+  .capas-lista a::before {
+    animation: capa-turno 16s linear calc(var(--inicio) + var(--i) * var(--etapa)) infinite both;
+    animation-play-state: var(--recorrido-estado);
+  }
+  .capas-lista a .capas-texto b,
+  .capas-lista a > .arrow {
+    animation: capa-texto 16s linear calc(var(--inicio) + var(--i) * var(--etapa)) infinite both;
+    animation-play-state: var(--recorrido-estado);
+  }
+
+  @keyframes capa-turno {
+    0% { opacity: 0; }
+    2% { opacity: 1; }
+    19% { opacity: 1; }
+    24%, 100% { opacity: 0; }
+  }
+  @keyframes capa-barrido {
+    0% { opacity: 0; transform: translateX(-220%) skewX(-18deg); }
+    3% { opacity: 0; }
+    7% { opacity: .72; }
+    15% { opacity: .5; }
+    19% { opacity: 0; transform: translateX(470%) skewX(-18deg); }
+    100% { opacity: 0; transform: translateX(470%) skewX(-18deg); }
+  }
+  @keyframes capa-latido {
+    from { transform: scale(.84); }
+    to { transform: scale(1.16); }
+  }
+  @keyframes capa-onda {
+    0% { opacity: .85; transform: scale(.6); }
+    70%, 100% { opacity: 0; transform: scale(2.25); }
+  }
+  @keyframes capa-texto {
+    0% { color: var(--ink); }
+    2%, 19% { color: var(--copper); }
+    24%, 100% { color: var(--ink); }
+  }
+
+  /* Al señalar una capa concreta, el recorrido se detiene y manda el resaltado manual. */
+  .capas:has(.capas-lista a:is(:hover, :focus-visible)) :is(.capa-brillo, .capa-nodo, .capas-texto b, .capas-lista .arrow) {
+    animation: none;
+  }
+  .capas:has(.capas-lista a:is(:hover, :focus-visible)) :is(.capa-brillo, .capas-lista a)::before {
+    animation: none;
+  }
+}
 @media (max-width: 960px) {
   .insignia--nube { left: 2%; }
   .insignia--seguridad { right: 2%; }
 }
+@media (max-width: 1279px) {
+  .capas-pila { --desplazamiento: 6%; }
+}
 @media (max-width: 760px) {
   .capas { grid-template-columns: 1fr; gap: 8px; }
-  .capas-escena { min-height: 340px; }
+  .capas-escena { min-height: 390px; padding-bottom: 46px; }
+  .capas-pila { --desplazamiento: 0%; }
   .insignia { padding: 7px 11px; font-size: .6rem; }
   main:has(> .centro)::before, main.contact-page::before { width: 100%; height: 300px; opacity: .8; }
 }
