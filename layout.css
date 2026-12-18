@@ -691,15 +691,143 @@ main:has(> .centro), body:has(.contact-page) {
   border-radius: 50%;
 }
 .miembro { border-top: 3px solid #d29359; }
+
+/* Wrapper de la foto de miembro: LED y número decorativos, igual que partners. */
+.miembro {
+  --miembro-led-reposo: #cbbfb2;
+  --miembro-led-foco: #d96a24;
+  --miembro-halo: 255 166 96;
+  --miembro-ciclo: 7s;
+  --miembro-paso: .5s;
+}
+[data-tema="dark"] .miembro {
+  --miembro-led-reposo: #6f6358;
+  --miembro-led-foco: #ffb165;
+  --miembro-halo: 255 165 98;
+}
+.miembro-foto {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  padding-top: 24px;
+  overflow: hidden;
+}
+/* Destello que recorre el área de foto, igual que en partners li::after */
+.miembro-foto::after {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  top: -25%;
+  bottom: -25%;
+  left: 0;
+  width: 42%;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 20%, rgb(var(--miembro-halo) / .42) 44%, #fff8ec 51%, rgb(var(--miembro-halo) / .42) 58%, transparent 80%);
+  translate: -170% 0;
+  transform: skewX(-16deg);
+  opacity: 0;
+}
+/* LED indicador esquina superior derecha */
+.miembro__led {
+  position: absolute;
+  z-index: 4;
+  top: 10px;
+  right: 12px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--miembro-led-reposo);
+  pointer-events: none;
+}
+.miembro__led::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border: 1px solid var(--miembro-led-foco);
+  border-radius: inherit;
+  opacity: 0;
+  scale: .6;
+  pointer-events: none;
+}
+/* Número de índice esquina superior izquierda */
+.miembro__num {
+  position: absolute;
+  z-index: 4;
+  top: 10px;
+  left: 12px;
+  color: #8b8175;
+  font: 600 .61rem/1 ui-monospace, "Liberation Mono", monospace;
+  letter-spacing: .1em;
+  opacity: .72;
+  pointer-events: none;
+}
+.miembro.inclinado .miembro__num { color: var(--copper); opacity: 1; }
+.miembro.inclinado .miembro__led {
+  background-color: var(--miembro-led-foco);
+  box-shadow: 0 0 0 3px rgb(var(--miembro-halo) / .18), 0 0 12px 2px rgb(var(--miembro-halo) / .7);
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .bloque-central > .miembro:nth-child(1) { --i: 0; }
   .bloque-central > .miembro:nth-child(2) { --i: 1; }
   .bloque-central > .miembro:nth-child(3) { --i: 2; }
   .bloque-central > .miembro:nth-child(4) { --i: 3; }
+  .miembro__num { transition: color .25s ease, opacity .25s ease; }
+  .miembro__led { transition: background-color .25s ease, box-shadow .25s ease; }
+  .miembro__led::before { transition: opacity .25s ease, scale .4s cubic-bezier(.2, .8, .2, 1); }
+  .miembro.pulsando { animation: miembro-toque .42s cubic-bezier(.2, .8, .2, 1); }
   .miembro__foto {
     animation: partner-flote 8s ease-in-out calc(var(--i, 0) * .5s) infinite both;
   }
   .miembro:is(:hover, .inclinado) .miembro__foto { animation: none; }
+
+  .miembro-foto::after {
+    animation: miembro-brillo var(--miembro-ciclo) linear calc(var(--i, 0) * var(--miembro-paso)) infinite both;
+  }
+  .miembro__led {
+    animation: miembro-led var(--miembro-ciclo) ease-in-out calc(var(--i, 0) * var(--miembro-paso)) infinite both;
+  }
+  .miembro__led::before {
+    animation: miembro-onda var(--miembro-ciclo) ease-out calc(var(--i, 0) * var(--miembro-paso)) infinite both;
+  }
+
+  /* Con el puntero encima manda la respuesta manual, no el recorrido automático. */
+  .miembro.inclinado .miembro__led,
+  .miembro.inclinado .miembro__led::before,
+  .miembro.inclinado .miembro-foto::after { animation: none; }
+  .miembro.inclinado .miembro-foto::after {
+    animation: miembro-brillo-hover 1.05s cubic-bezier(.25, .6, .2, 1) both;
+  }
+
+  @keyframes miembro-brillo {
+    0%, 4% { translate: -170% 0; opacity: 0; }
+    9% { opacity: .95; }
+    18% { translate: 340% 0; opacity: .9; }
+    24%, 100% { translate: 340% 0; opacity: 0; }
+  }
+  @keyframes miembro-brillo-hover {
+    from { translate: -170% 0; opacity: 0; }
+    22% { opacity: .95; }
+    to { translate: 340% 0; opacity: 0; }
+  }
+  @keyframes miembro-led {
+    0%, 100% { background-color: var(--miembro-led-reposo); box-shadow: 0 0 0 0 rgb(var(--miembro-halo) / 0); }
+    4%, 15% {
+      background-color: var(--miembro-led-foco);
+      box-shadow: 0 0 0 3px rgb(var(--miembro-halo) / .18), 0 0 12px 2px rgb(var(--miembro-halo) / .65);
+    }
+    24%, 100% { background-color: var(--miembro-led-reposo); box-shadow: 0 0 0 0 rgb(var(--miembro-halo) / 0); }
+  }
+  @keyframes miembro-onda {
+    0%, 4% { opacity: 0; scale: .6; }
+    6% { opacity: .75; }
+    20%, 100% { opacity: 0; scale: 2.6; }
+  }
+  @keyframes miembro-toque {
+    0% { scale: 1; }
+    35% { scale: .97; }
+    100% { scale: 1; }
+  }
 }
 .pedido-card { border-top: 3px solid var(--orange); }
 .pedido-form__field :is(input, select):focus-visible {

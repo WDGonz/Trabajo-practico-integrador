@@ -129,6 +129,18 @@
         })
     })
 
+    // Pulso al hacer clic en tarjetas de equipo, igual que partner-toque.
+    document.querySelectorAll('.miembro').forEach(item => {
+        item.addEventListener('pointerdown', () => {
+            item.classList.remove('pulsando')
+            void item.offsetWidth
+            item.classList.add('pulsando')
+        })
+        item.addEventListener('animationend', evento => {
+            if (evento.animationName === 'miembro-toque') item.classList.remove('pulsando')
+        })
+    })
+
     // Permite que scripts que insertan tarjetas dinámicamente activen el efecto de inclinación.
     window.iniciarInclinacion = function (elementos) {
         elementos.forEach(tarjeta => {
