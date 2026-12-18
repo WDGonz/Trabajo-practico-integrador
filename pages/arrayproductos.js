@@ -72,18 +72,30 @@ const formatoPrecio = new Intl.NumberFormat('es-AR', {
 function htmlcards(arrayProductos) {
     const fragment = document.createDocumentFragment()
 
-    arrayProductos.forEach(function(elemento) {
+    arrayProductos.forEach(function(elemento, indice) {
         const tarjeta = document.createElement('article')
         tarjeta.classList.add('producto')
+        tarjeta.style.setProperty('--i', indice)
 
         const marcoImagen = document.createElement('div')
         marcoImagen.classList.add('producto-imagen')
+
+        // Número de índice (esquina superior izquierda), igual que partner__num
+        const num = document.createElement('span')
+        num.classList.add('producto__num')
+        num.setAttribute('aria-hidden', 'true')
+        num.textContent = String(indice + 1).padStart(2, '0')
+
+        // LED indicador (esquina superior derecha), igual que partner__led
+        const led = document.createElement('span')
+        led.classList.add('producto__led')
+        led.setAttribute('aria-hidden', 'true')
 
         const imagen = document.createElement('img')
         imagen.src = elemento.imagen
         imagen.alt = elemento.nombre
         imagen.loading = 'lazy'
-        marcoImagen.append(imagen)
+        marcoImagen.append(num, led, imagen)
 
         const nombre = document.createElement('h3')
         nombre.textContent = elemento.nombre
@@ -123,6 +135,18 @@ function htmlcards(arrayProductos) {
         if (typeof window.iniciarInclinacion === 'function') {
             window.iniciarInclinacion(contenedorproductos.querySelectorAll('.producto'))
         }
+
+        // Pulso al hacer clic en la tarjeta, igual que partner-toque en partners.
+        contenedorproductos.querySelectorAll('.producto').forEach(tarjeta => {
+            tarjeta.addEventListener('pointerdown', () => {
+                tarjeta.classList.remove('pulsando')
+                void tarjeta.offsetWidth
+                tarjeta.classList.add('pulsando')
+            })
+            tarjeta.addEventListener('animationend', evento => {
+                if (evento.animationName === 'producto-toque') tarjeta.classList.remove('pulsando')
+            })
+        })
     })
 }
 
