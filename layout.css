@@ -85,9 +85,145 @@ main > .centro, .contact-page { padding-block: clamp(45px,6vw,90px); }
 .agregar-al-carrito:hover { background: #414646; }
 .agregar-al-carrito img { width: 20px; height: 20px; filter: brightness(0) invert(1); }
 .estado-carrito:not(:empty) { position: sticky; width: fit-content; max-width: 100%; margin: 20px auto 0; bottom: 16px; padding: 12px 20px; background: var(--ink); color: white; border-left: 4px solid var(--orange); border-radius: 4px; }
-.servicios .item > img { height: 190px; width: 100%; object-fit: cover; }
+.servicios .item > img, .servicio-imagen > img { height: 190px; width: 100%; object-fit: cover; }
 .content { padding: 0 23px 12px; }
 .servicios article:target { outline: 2px solid #ba4e22; scroll-margin: 16px; }
+
+/* Imagen de servicio: variables de animación, misma paleta que partners. */
+.servicios .item {
+  --servicio-led-reposo: #cbbfb2;
+  --servicio-led-foco: #d96a24;
+  --servicio-halo: 255 166 96;
+  --servicio-ciclo: 7s;
+  --servicio-paso: .5s;
+}
+[data-tema="dark"] .servicios .item {
+  --servicio-led-reposo: #6f6358;
+  --servicio-led-foco: #ffb165;
+  --servicio-halo: 255 165 98;
+}
+
+/* Wrapper de la imagen del servicio (reemplaza el img directo) */
+.servicio-imagen {
+  position: relative;
+  overflow: hidden;
+}
+.servicio-imagen > img {
+  display: block;
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+}
+/* Destello que recorre la imagen, igual que en partners li::after */
+.servicio-imagen::after {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  top: -25%;
+  bottom: -25%;
+  left: 0;
+  width: 42%;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 20%, rgb(var(--servicio-halo) / .42) 44%, #fff8ec 51%, rgb(var(--servicio-halo) / .42) 58%, transparent 80%);
+  translate: -170% 0;
+  transform: skewX(-16deg);
+  opacity: 0;
+}
+/* LED indicador esquina superior derecha */
+.servicio__led {
+  position: absolute;
+  z-index: 4;
+  top: 10px;
+  right: 12px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--servicio-led-reposo);
+  pointer-events: none;
+}
+.servicio__led::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border: 1px solid var(--servicio-led-foco);
+  border-radius: inherit;
+  opacity: 0;
+  scale: .6;
+  pointer-events: none;
+}
+/* Número de índice esquina superior izquierda */
+.servicio__num {
+  position: absolute;
+  z-index: 4;
+  top: 10px;
+  left: 12px;
+  color: #f5f0eb;
+  font: 600 .61rem/1 ui-monospace, "Liberation Mono", monospace;
+  letter-spacing: .1em;
+  opacity: .72;
+  pointer-events: none;
+  text-shadow: 0 1px 4px #0005;
+}
+.servicios .item.inclinado .servicio__num { opacity: 1; }
+.servicios .item.inclinado .servicio__led {
+  background-color: var(--servicio-led-foco);
+  box-shadow: 0 0 0 3px rgb(var(--servicio-halo) / .18), 0 0 12px 2px rgb(var(--servicio-halo) / .7);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .servicio__num { transition: opacity .25s ease; }
+  .servicio__led { transition: background-color .25s ease, box-shadow .25s ease; }
+  .servicio__led::before { transition: opacity .25s ease, scale .4s cubic-bezier(.2, .8, .2, 1); }
+  .servicios .item.pulsando { animation: servicio-toque .42s cubic-bezier(.2, .8, .2, 1); }
+
+  .servicio-imagen::after {
+    animation: servicio-brillo var(--servicio-ciclo) linear calc(var(--i, 0) * var(--servicio-paso)) infinite both;
+  }
+  .servicio__led {
+    animation: servicio-led var(--servicio-ciclo) ease-in-out calc(var(--i, 0) * var(--servicio-paso)) infinite both;
+  }
+  .servicio__led::before {
+    animation: servicio-onda var(--servicio-ciclo) ease-out calc(var(--i, 0) * var(--servicio-paso)) infinite both;
+  }
+
+  /* Con el puntero encima manda la respuesta manual, no el recorrido automático. */
+  .servicios .item.inclinado .servicio__led,
+  .servicios .item.inclinado .servicio__led::before,
+  .servicios .item.inclinado .servicio-imagen::after { animation: none; }
+  .servicios .item.inclinado .servicio-imagen::after {
+    animation: servicio-brillo-hover 1.05s cubic-bezier(.25, .6, .2, 1) both;
+  }
+
+  @keyframes servicio-brillo {
+    0%, 4% { translate: -170% 0; opacity: 0; }
+    9% { opacity: .95; }
+    18% { translate: 340% 0; opacity: .9; }
+    24%, 100% { translate: 340% 0; opacity: 0; }
+  }
+  @keyframes servicio-brillo-hover {
+    from { translate: -170% 0; opacity: 0; }
+    22% { opacity: .95; }
+    to { translate: 340% 0; opacity: 0; }
+  }
+  @keyframes servicio-led {
+    0%, 100% { background-color: var(--servicio-led-reposo); box-shadow: 0 0 0 0 rgb(var(--servicio-halo) / 0); }
+    4%, 15% {
+      background-color: var(--servicio-led-foco);
+      box-shadow: 0 0 0 3px rgb(var(--servicio-halo) / .18), 0 0 12px 2px rgb(var(--servicio-halo) / .65);
+    }
+    24%, 100% { background-color: var(--servicio-led-reposo); box-shadow: 0 0 0 0 rgb(var(--servicio-halo) / 0); }
+  }
+  @keyframes servicio-onda {
+    0%, 4% { opacity: 0; scale: .6; }
+    6% { opacity: .75; }
+    20%, 100% { opacity: 0; scale: 2.6; }
+  }
+  @keyframes servicio-toque {
+    0% { scale: 1; }
+    35% { scale: .97; }
+    100% { scale: 1; }
+  }
+}
 .bloque-central { grid-template-columns: repeat(4, minmax(0,1fr)); }
 .miembro { padding-bottom: 18px; }
 .miembro__foto { width: 100%; aspect-ratio: 1.12; object-fit: cover; }
@@ -382,20 +518,20 @@ main:has(> .centro), body:has(.contact-page) {
   border-radius: 14px;
   box-shadow: 0 5px 22px #39230d09;
 }
-.servicios .item > img {
+.servicios .item > img, .servicio-imagen > img {
   height: auto;
   aspect-ratio: 1.95;
   transform-origin: center;
 }
 @media (hover: hover) {
-  .servicios .item:hover > img {
+  .servicios .item:hover > img,
+  .servicios .item:hover .servicio-imagen > img {
     filter: saturate(1.16) contrast(1.04);
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .servicios .item > img {
+  .servicios .item > img, .servicio-imagen > img {
     transition: transform .55s cubic-bezier(.2, .8, .2, 1), filter .35s ease;
-    animation: partner-flote 8s ease-in-out calc(var(--i, 0) * .5s) infinite both;
   }
   .servicios .item:nth-child(1) { --i: 0; }
   .servicios .item:nth-child(2) { --i: 1; }
