@@ -117,6 +117,18 @@
         seguirPuntero(tarjeta, tarjeta, 9)
     })
 
+    // Pulso al hacer clic en tarjetas de servicios, igual que partner-toque.
+    document.querySelectorAll('.servicios .item').forEach(item => {
+        item.addEventListener('pointerdown', () => {
+            item.classList.remove('pulsando')
+            void item.offsetWidth
+            item.classList.add('pulsando')
+        })
+        item.addEventListener('animationend', evento => {
+            if (evento.animationName === 'servicio-toque') item.classList.remove('pulsando')
+        })
+    })
+
     // Permite que scripts que insertan tarjetas dinámicamente activen el efecto de inclinación.
     window.iniciarInclinacion = function (elementos) {
         elementos.forEach(tarjeta => {
