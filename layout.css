@@ -1369,8 +1369,9 @@ main.contact-page::before { width: 60%; }
   .insignia { animation: flotar 3.8s ease-in-out infinite alternate; }
   .insignia--seguridad { animation-delay: -1.3s; animation-duration: 4.4s; }
   .insignia--devops { animation-delay: -2.4s; animation-duration: 3.4s; }
-  @keyframes girar { from { --giro: -7deg; } to { --giro: 9deg; } }
-  .capas-pila { animation: girar 11s ease-in-out infinite alternate; }
+  @keyframes girar { from { --giro: 0deg; } to { --giro: 360deg; } }
+  .capas-pila { animation: girar 20s linear infinite; }
+  .capas.pausada .capas-pila { animation-play-state: paused; }
   @keyframes avanzar { to { background-position: 0 46px, 0 46px; } }
   main:has(> .centro)::before, main.contact-page::before { animation: avanzar 5s linear infinite; }
 }
