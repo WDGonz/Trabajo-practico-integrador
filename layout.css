@@ -540,7 +540,8 @@ main:has(> .centro), body:has(.contact-page) {
   .servicios .item:nth-child(5) { --i: 4; }
   .servicios .item:nth-child(6) { --i: 5; }
   @media (hover: hover) {
-    .servicios .item:hover > img {
+    .servicios .item:hover > img,
+    .servicios .item:hover .servicio-imagen > img {
       transform: translateY(-2px) scale(1.045);
       animation: none;
     }
