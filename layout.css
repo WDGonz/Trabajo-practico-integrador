@@ -691,6 +691,16 @@ main:has(> .centro), body:has(.contact-page) {
   border-radius: 50%;
 }
 .miembro { border-top: 3px solid #d29359; }
+@media (prefers-reduced-motion: no-preference) {
+  .bloque-central > .miembro:nth-child(1) { --i: 0; }
+  .bloque-central > .miembro:nth-child(2) { --i: 1; }
+  .bloque-central > .miembro:nth-child(3) { --i: 2; }
+  .bloque-central > .miembro:nth-child(4) { --i: 3; }
+  .miembro__foto {
+    animation: partner-flote 8s ease-in-out calc(var(--i, 0) * .5s) infinite both;
+  }
+  .miembro:is(:hover, .inclinado) .miembro__foto { animation: none; }
+}
 .pedido-card { border-top: 3px solid var(--orange); }
 .pedido-form__field :is(input, select):focus-visible {
   outline: 2px solid var(--copper);
